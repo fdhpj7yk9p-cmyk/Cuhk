@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港中文大學哲學系 2026–27 下學期課程時間表</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial yellow marker highlight */
+    mark.marker-hl {
+      background: linear-gradient(180deg, rgba(255,255,255,0) 15%, rgba(253, 224, 71, 0.85) 15%, rgba(253, 224, 71, 0.85) 92%, rgba(255,255,255,0) 92%);
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Bulletproof horizontal scroll wrapper for mobile & desktop */
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .table-scroll-wrap::-webkit-scrollbar {
+      height: 8px;
+    }
+    .table-scroll-wrap::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-scroll-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll-wrap::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Strict horizontal Flexbox rows — never wrap, never stack */
+    .tt-header-row,
+    .tt-body-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .tt-time-col {
+      flex: 0 0 64px;
+      width: 64px;
+      position: relative;
+      background-color: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      user-select: none;
+    }
+
+    .tt-day-col {
+      position: relative;
+      border-right: 1px solid #e2e8f0;
+      background-color: #ffffff;
+    }
+
+    .tt-day-col:last-child {
+      border-right: none;
+    }
+
+    .tt-header-cell {
+      padding: 10px 6px;
+      text-align: center;
+      background-color: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tt-header-cell:last-child {
+      border-right: none;
+    }
+
+    .tt-course-slot {
+      position: absolute;
+      box-sizing: border-box;
+      padding: 3px;
+      z-index: 2;
+    }
+
+    .tt-course-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .tt-course-card:hover {
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.12);
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Landscape Print Styles */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 8mm;
+      }
+      body {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .table-scroll-wrap {
+        overflow: visible !important;
+      }
+      .tt-header-row,
+      .tt-body-row {
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Main Wrapper -->
+  <div class="max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 print-container">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-slate-200">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-slate-500 mb-1">
+          <span>CUHK Department of Philosophy</span>
+          <span class="text-slate-300">•</span>
+          <span>2026–27 Term 2</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-slate-900">
+            香港中文大學哲學系 2026–27 下學期課程時間表
+          </h1>
+          <span id="headerBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">
+            共 24 門課程
+          </span>
+        </div>
+        <p class="text-sm text-slate-500 mt-1">
+          預設顯示「我的選課 (14)」，切換「全部課程 (24)」可瀏覽並勾選額外 10 門日間本科課程；點擊卡片可選課，點擊 ✎ 可編輯或刪除。
+        </p>
+      </div>
+
+      <!-- Primary Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <button
+          id="exportPngBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>匯出 PNG 圖片</span>
+        </button>
+        <button
+          id="printBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>列印 / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Conflict Warning Banner -->
+    <div id="conflictBanner" class="hidden mt-4 bg-rose-50 border border-rose-200 text-rose-900 rounded-2xl px-4 py-3 flex items-start sm:items-center gap-3 shadow-sm">
+      <div class="shrink-0 w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mt-0.5 sm:mt-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        </svg>
+      </div>
+      <div class="text-sm leading-relaxed">
+        <span class="font-bold">時間衝突提醒 (Time Conflict)：</span>
+        <span id="conflictBannerText"></span>
+      </div>
+    </div>
+
+    <!-- Interactive Controls Toolbar -->
+    <section class="mt-5 bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 no-print">
+      <!-- Left: Segmented Tabs & Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button
+            id="tabSelectedBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-sm"
+          >
+            我的選課 (<span id="selectedCountSpan">14</span>)
+          </button>
+          <button
+            id="tabAllBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer text-slate-500 hover:text-slate-900"
+          >
+            全部課程 (<span id="totalCountSpan">24</span>)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button id="selectAllBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-medium transition-colors cursor-pointer">
+            全選
+          </button>
+          <button id="clearSelectionBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 font-medium transition-colors cursor-pointer">
+            清除選課
+          </button>
+          <button id="addCourseBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-semibold transition-colors cursor-pointer">
+            + 新增課程
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Search, Toggles, Instructor Filter & Reset -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 sm:flex-initial min-w-[180px]">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜尋課程、編號、地點或導師..."
+            class="w-full sm:w-56 bg-white border border-slate-200 hover:border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-colors"
+          />
+        </div>
+
+        <button
+          id="highlightFilterBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-sm font-medium text-slate-700 transition-all cursor-pointer"
+        >
+          <span class="text-amber-500">★</span>
+          <span>僅顯示重點</span>
+        </button>
+
+        <button
+          id="extraFilterBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition-all cursor-pointer"
+        >
+          <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold">本科</span>
+          <span>僅顯示額外本科</span>
+        </button>
+
+        <div class="relative flex items-center">
+          <select
+            id="instructorFilter"
+            aria-label="篩選授課導師"
+            class="appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-xl pl-3.5 pr-9 py-2 text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer"
+          >
+            <option value="ALL">授課導師：全部</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
+
+        <button
+          id="resetDefaultBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+          title="恢復預設 24 門課程並重設回我的選課 (14)"
+        >
+          重設預設 14 科
+        </button>
+      </div>
+    </section>
+
+    <!-- Compact Legend -->
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 px-1">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span> 日間課程
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span> 晚間研討課 (18:30–21:30) / 週六研討課
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-teal-800 font-medium">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span> 孟繁麟 Franz 老師課程
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-slate-700 font-medium">
+          <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-700 text-[11px] font-bold">本科</span> 額外本科選修
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-amber-800 font-medium">
+          <span class="px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold">★ 重點</span> 原表螢光標示
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-rose-800 font-medium">
+          <span class="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-200 text-rose-800 text-[11px] font-bold">已替換 PHIL5360</span> 課程異動
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-red-700 font-medium">
+          <span class="px-1.5 py-0.5 rounded bg-red-100 border border-red-200 text-red-700 text-[11px] font-bold">⚠ 撞時間</span> 時段重疊
+        </span>
+      </div>
+      <div id="timeRangeText" class="text-slate-500 font-medium">
+        時間軸：10:00 – 22:00
+      </div>
+    </div>
+
+    <!-- Weekly Timetable Card (Strict Horizontal Flexbox inside Scroll Container) -->
+    <main class="mt-3 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="table-scroll-wrap">
+        <div id="ttHeaderRow" class="tt-header-row"></div>
+        <div id="ttBodyRow" class="tt-body-row"></div>
+      </div>
+    </main>
+
+    <!-- Footer Status -->
+    <footer class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 px-1">
+      <div id="statusSummary">目前顯示 14 / 24 門課程</div>
+      <div>提示：在手機上可左右滑動檢視完整星期一至六課表。</div>
+    </footer>
+  </div>
+
+  <!-- Add / Edit / Delete Course Modal -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 no-print">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 id="modalTitle" class="text-base font-bold text-slate-900">編輯課程</h2>
+          <p id="modalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="closeEditModalBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="editCourseForm" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <div>
+          <label for="fTitle" class="block text-xs font-semibold text-slate-700 mb-1">課程名稱 (Title)</label>
+          <input id="fTitle" type="text" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="fCode" class="block text-xs font-semibold text-slate-700 mb-1">課程編號 (Code)</label>
+            <input id="fCode" type="text" placeholder="例如：PHIL2060B" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
+            <label for="fRoom" class="block text-xs font-semibold text-slate-700 mb-1">上課地點 (Venue)</label>
+            <input id="fRoom" type="text" placeholder="例如：ERB 405" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="fTeacher" class="block text-xs font-semibold text-slate-700 mb-1">授課導師 (Teacher)</label>
+            <input id="fTeacher" type="text" required class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
+            <label for="fCategory" class="block text-xs font-semibold text-slate-700 mb-1">課程類別 (Category)</label>
+            <select id="fCategory" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="daytime">日間課程</option>
+              <option value="evening">晚間／週六研討課</option>
+              <option value="franz">孟繁麟 Franz 老師課程</option>
+              <option value="extra">額外本科選修</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label for="fDay" class="block text-xs font-semibold text-slate-700 mb-1">星期 (Day)</label>
+            <select id="fDay" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="1">星期一</option>
+              <option value="2">星期二</option>
+              <option value="3">星期三</option>
+              <option value="4">星期四</option>
+              <option value="5">星期五</option>
+              <option value="6">星期六</option>
+            </select>
+          </div>
+          <div>
+            <label for="fStart" class="block text-xs font-semibold text-slate-700 mb-1">開始時間</label>
+            <input id="fStart" type="time" min="09:00" max="21:30" required class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
+            <label for="fEnd" class="block text-xs font-semibold text-slate-700 mb-1">結束時間</label>
+            <input id="fEnd" type="time" min="09:30" max="22:00" required class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 cursor-pointer">
+          <input id="fHighlighted" type="checkbox" class="w-4 h-4 rounded accent-amber-500 cursor-pointer" />
+          <span class="text-sm font-semibold text-amber-900">★ 標記為重點課程 (Starred Highlight)</span>
+        </label>
+
+        <p id="formError" class="hidden text-xs font-semibold text-rose-600"></p>
+
+        <div class="pt-3 flex items-center justify-between gap-2 border-t border-slate-200">
+          <button id="deleteCourseBtn" type="button" class="text-sm font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            刪除課程
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="cancelEditBtn" type="button" class="text-sm font-medium text-slate-600 hover:text-slate-900 px-3.5 py-2 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer">
+              取消
+            </button>
+            <button type="submit" class="text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-xl shadow-sm transition-colors cursor-pointer">
+              儲存變更
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Print / PDF Modal -->
+  <div id="printModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4 no-print">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h2 class="text-base font-bold text-slate-900">列印 / 儲存 PDF</h2>
+        <button id="closePrintModalBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <p class="text-sm text-slate-600 leading-relaxed">
+          您可以直接呼叫瀏覽器列印，或下載獨立橫向排版 HTML 檔以在任何瀏覽器穩定列印／另存 PDF：
+        </p>
+        <button id="triggerSystemPrintBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer">
+          <span>直接呼叫系統列印 (Print / PDF)</span>
+          <span class="text-xs font-normal text-slate-300">Ctrl+P / ⌘+P</span>
+        </button>
+        <button id="downloadPrintableHtmlBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-900 text-sm font-semibold transition-colors cursor-pointer">
+          <span>下載獨立可列印 HTML 檔</span>
+          <span class="text-xs font-normal text-teal-700">Flexbox 橫向版</span>
+        </button>
+        <button id="printModalToPngBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-sm font-semibold transition-colors cursor-pointer">
+          <span>改為匯出 2x 高清 PNG 圖片</span>
+          <span class="text-xs font-normal text-indigo-700">適合手機儲存</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PNG Preview Modal -->
+  <div id="pngModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-[2px] p-3 sm:p-5 no-print">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 shrink-0">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">高清課表圖片預覽 (2x DPI PNG)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">已依據目前篩選與選課狀態生成，請選擇下方方式儲存。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="pngDownloadBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition-colors cursor-pointer">
+            <span>下載 PNG 檔案</span>
+          </button>
+          <button id="pngCopyBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            <span>複製圖片</span>
+          </button>
+          <button id="pngNewTabBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition-colors cursor-pointer">
+            <span>新分頁開啟</span>
+          </button>
+          <button id="closePngModalBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer" aria-label="關閉">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-2.5 bg-amber-50 border-b border-amber-200 text-xs sm:text-sm text-amber-950 shrink-0">
+        提示：若預覽視窗限制自動下載，手機請直接<strong>長按下方圖片儲存到相簿</strong>，電腦請<strong>右鍵 → 另存圖片</strong>。
+      </div>
+
+      <div class="p-4 bg-slate-100 overflow-auto flex-1 flex items-center justify-center">
+        <img id="pngPreviewImg" src="" alt="哲學系課程時間表 PNG 預覽" class="max-w-full h-auto rounded-xl border border-slate-300 shadow-md bg-white" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'phil_timetable_v9';
+      const HOUR_PX = 68;
+      const END_HOUR = 22;
+      const DAY_INFO = [
+        null,
+        { zh: '星期一', en: 'MON' },
+        { zh: '星期二', en: 'TUE' },
+        { zh: '星期三', en: 'WED' },
+        { zh: '星期四', en: 'THU' },
+        { zh: '星期五', en: 'FRI' },
+        { zh: '星期六', en: 'SAT' }
+      ];
+
+      // All 24 Official 2026-27 Term 2 CUHK Philosophy Courses
+      const DEFAULT_COURSES = [
+        // Default 14 (selected: true)
+        {
+          id: 'c1', code: 'PHIL4443', title: '哲學問題研討：後果論及其批評者',
+          teacher: '郭柏年 Samson', day: 1, start: '13:30', end: '16:15',
+          venue: 'YIA 403', category: 'daytime', selected: true
+        },
+        {
+          id: 'c2', code: 'PHIL5330', title: '中國哲學史問題研討：莊子、禪宗與蘇軾',
+          teacher: '鄭澤綿', day: 1, start: '18:30', end: '21:30',
+          venue: 'ARC G01', category: 'evening', selected: true
+        },
+        {
+          id: 'c3', code: 'PHIL5533', title: '文學與藝術之哲學分析',
+          teacher: '劉國英', day: 2, start: '18:30', end: '21:30',
+          venue: 'WMY 505', category: 'evening', highlighted: true, highlightTeacher: true, selected: true
+        },
+        {
+          id: 'c4', code: 'PHIL3313', title: '美學',
+          teacher: 'Saulius GENIUSAS', day: 3, start: '10:30', end: '13:15',
+          venue: 'ELB 401', category: 'daytime', selected: true
+        },
+        {
+          id: 'c5', code: 'PHIL2060A', title: '哲學與人生處境',
+          teacher: '劉保禧', day: 3, start: '10:30', end: '13:15',
+          venue: 'LDS 218', category: 'daytime', selected: true
+        },
+        {
+          id: 'c6', code: 'PHIL2060B', title: '哲學與人生處境',
+          teacher: '孟繁麟 Franz', day: 3, start: '10:30', end: '13:15',
+          venue: 'ERB 405', category: 'franz', selected: true
+        },
+        {
+          id: 'c7', code: 'PHIL2030', title: '中國哲學史（二）',
+          teacher: '鄭宗義', day: 3, start: '14:30', end: '17:15',
+          venue: 'ERB 404', category: 'daytime', selected: true
+        },
+        {
+          id: 'c8', code: 'PHIL5340', title: '現代西方哲學研討：康德《純粹理性批判》',
+          teacher: '劉創馥', day: 3, start: '18:30', end: '21:30',
+          venue: 'YIA LT9', category: 'evening', highlighted: true, highlightTitlePart: '康德《純粹理性批判》', highlightTeacher: true, selected: true
+        },
+        {
+          id: 'c9', code: 'PHIL3312', title: '哲學與歷史視野專題：漢娜・鄂蘭',
+          teacher: 'Gregory MOSS', day: 4, start: '10:30', end: '12:15',
+          venue: 'LSK 302 (導修 TBA)', category: 'daytime', selected: true
+        },
+        {
+          id: 'c10', code: 'PHIL3233', title: '社會政治哲學',
+          teacher: '孟繁麟 Franz', day: 4, start: '12:30', end: '15:15',
+          venue: 'WMY 404', category: 'franz', selected: true
+        },
+        {
+          id: 'c11', code: 'PHIL3373', title: '愛情哲學',
+          teacher: '劉保禧', day: 4, start: '15:30', end: '18:15',
+          venue: 'FYB 405', category: 'daytime', selected: true
+        },
+        {
+          id: 'c12', code: 'PHIL5350', title: '當代英美哲學專題研討：人工智能的倫理與政治',
+          teacher: '李詩穎', day: 4, start: '18:30', end: '21:30',
+          venue: 'CYT 203', category: 'evening', replacedBadge: '已替換 PHIL5360', note: '普通話及英語授課', selected: true
+        },
+        {
+          id: 'c13', code: 'PHIL5310', title: '前現代中國哲學研討：胡適與先秦哲學',
+          teacher: '劉保禧', day: 5, start: '18:30', end: '21:30',
+          venue: 'WMY 301', category: 'evening', highlighted: true, highlightTeacher: true, selected: true
+        },
+        {
+          id: 'c14', code: 'PHIL5593', title: '哲學與跨學科研究專題：科學與人文學科中的理性思維',
+          teacher: '馮耀明', day: 6, start: '14:30', end: '17:30',
+          venue: 'YIA 505', category: 'evening', selected: true
+        },
+
+        // Extra 10 Undergraduate Daytime Courses (selected: false, isExtraUndergrad: true)
+        {
+          id: 'c15', code: 'PHIL2301', title: '中國／東方哲學原典導讀：列子',
+          teacher: 'David CHAI', day: 1, start: '10:30', end: '13:15',
+          venue: 'LHC G03', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c16', code: 'PHIL4532', title: '西方哲學研討：現象學：胡塞爾的《危機》',
+          teacher: '梁家榮', day: 1, start: '10:30', end: '13:15',
+          venue: 'YIA 402', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c17', code: 'PHIL3592', title: '近代西方哲學專題：史賓諾莎的《倫理學》',
+          teacher: 'Franklin PERKINS', day: 1, start: '13:30', end: '16:15',
+          venue: 'YIA 503', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c18', code: 'PHIL1110', title: '哲學概論',
+          teacher: 'Hayden KEE', day: 2, start: '10:30', end: '13:15',
+          venue: 'WMY 403', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c19', code: 'PHIL3800', title: '形上學',
+          teacher: '鍾磊', day: 2, start: '10:30', end: '12:15',
+          venue: 'LSK 304 (導修 TBA)', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c20', code: 'PHIL2050', title: '西方哲學史（二）',
+          teacher: 'Gregory MOSS', day: 2, start: '14:30', end: '17:15',
+          venue: 'LSK 302', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c21', code: 'PHIL3531', title: '中國哲學專題：儒家思想中的自我、他者與同理心',
+          teacher: '秦倩儀', day: 3, start: '13:30', end: '16:15',
+          venue: 'ARC G04', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c22', code: 'PHIL3672', title: '歐陸哲學專題：先驗哲學',
+          teacher: '葉朗年 Leonard', day: 3, start: '14:30', end: '17:15',
+          venue: 'LSK 204', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c23', code: 'PHIL1210', title: '語言、哲學思考與寫作',
+          teacher: '李詩穎', day: 4, start: '09:30', end: '12:15',
+          venue: 'UCC C2', category: 'extra', isExtraUndergrad: true, selected: false
+        },
+        {
+          id: 'c24', code: 'PHIL3302', title: '分析哲學',
+          teacher: '葉茹', day: 4, start: '15:30', end: '18:15',
+          venue: 'ERB 712', category: 'extra', isExtraUndergrad: true, selected: false
+        }
+      ];
+
+      // Safe localStorage wrapper with in-memory fallback
+      function cloneDefaults() {
+        return JSON.parse(JSON.stringify(DEFAULT_COURSES));
+      }
+
+      function loadCourses() {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            const raw = window.localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (Array.isArray(parsed) && parsed.length > 0 && parsed.every(c => c && typeof c.title === 'string' && typeof c.start === 'string')) {
+                return parsed;
+              }
+            }
+          }
+        } catch (e) {
+          // Safe fallback to defaults
+        }
+        return cloneDefaults();
+      }
+
+      function saveCourses(list) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+          }
+        } catch (e) {
+          // Ignore storage quota/sandbox restrictions
+        }
+      }
+
+      let courses = loadCourses();
+      let lastPngCanvas = null;
+      let lastPngDataUrl = '';
+
+      const state = {
+        viewMode: 'selected', // 'selected' (default 14) | 'all' (24)
+        highlightOnly: false,
+        extraOnly: false,
+        instructor: 'ALL',
+        search: '',
+        editingId: null
+      };
+
+      // Toast Notification
+      function showToast(msg, type) {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const el = document.createElement('div');
+        const tone = type === 'error'
+          ? 'bg-rose-600 text-white border-rose-700'
+          : type === 'success'
+            ? 'bg-emerald-700 text-white border-emerald-800'
+            : 'bg-slate-900 text-white border-slate-800';
+        el.className = `pointer-events-auto max-w-sm px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium leading-snug transition-opacity duration-300 ${tone}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 300);
+        }, 3600);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function timeToMinutes(t) {
+        const parts = String(t || '10:00').split(':');
+        return Number(parts[0]) * 60 + Number(parts[1] || 0);
+      }
+
+      function isOverlapping(a, b) {
+        if (a.day !== b.day) return false;
+        return timeToMinutes(a.start) < timeToMinutes(b.end) && timeToMinutes(b.start) < timeToMinutes(a.end);
+      }
+
+      function getStyleTokens(course) {
+        if (course.highlighted) {
+          return {
+            bg: '#fffbeb', border: '#fcd34d', accent: '#f59e0b', timeColor: '#92400e'
+          };
+        }
+        if (course.category === 'franz' || String(course.teacher || '').includes('孟繁麟')) {
+          return {
+            bg: '#f0fdfa', border: '#99f6e4', accent: '#0d9488', timeColor: '#115e59'
+          };
+        }
+        if (course.category === 'extra' || course.isExtraUndergrad) {
+          return {
+            bg: '#f8fafc', border: '#cbd5e1', accent: '#64748b', timeColor: '#334155'
+          };
+        }
+        if (course.category === 'evening') {
+          return {
+            bg: '#f5f3ff', border: '#ddd6fe', accent: '#7c3aed', timeColor: '#5b21b6'
+          };
+        }
+        return {
+          bg: '#eef2ff', border: '#c7d2fe', accent: '#4f46e5', timeColor: '#3730a3'
+        };
+      }
+
+      function formatTitleHtml(course) {
+        const safe = escapeHtml(course.title);
+        if (course.highlighted && course.highlightTitlePart) {
+          const safePart = escapeHtml(course.highlightTitlePart);
+          if (safe.includes(safePart)) {
+            return safe.replace(safePart, `<mark class="marker-hl">${safePart}</mark>`);
+          }
+        }
+        return safe;
+      }
+
+      function formatTeacherHtml(course) {
+        const safe = escapeHtml(course.teacher);
+        if (course.highlighted && course.highlightTeacher) {
+          return `<mark class="marker-hl">${safe}</mark>`;
+        }
+        return safe;
+      }
+
+      function getVisibleCourses() {
+        const q = state.search.trim().toLowerCase();
+        return courses.filter(c => {
+          if (state.viewMode === 'selected' && !c.selected) return false;
+          if (state.highlightOnly && !c.highlighted) return false;
+          if (state.extraOnly && !(c.isExtraUndergrad || c.category === 'extra')) return false;
+          if (state.instructor !== 'ALL' && c.teacher !== state.instructor) return false;
+          if (q) {
+            const hay = `${c.title} ${c.teacher} ${c.code || ''} ${c.venue || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getStartHour(visible) {
+        return visible.some(c => timeToMinutes(c.start) < 10 * 60) ? 9 : 10;
+      }
+
+      /**
+       * Layout overlapping courses within a single day into side-by-side columns.
+       */
+      function layoutDayCourses(dayCourses) {
+        const sorted = [...dayCourses].sort((a, b) => {
+          const diff = timeToMinutes(a.start) - timeToMinutes(b.start);
+          if (diff !== 0) return diff;
+          return timeToMinutes(b.end) - timeToMinutes(a.end);
+        });
+
+        const clusters = [];
+        sorted.forEach(course => {
+          let placed = false;
+          for (const cluster of clusters) {
+            if (cluster.some(item => isOverlapping(item, course))) {
+              cluster.push(course);
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) clusters.push([course]);
+        });
+
+        const items = [];
+        let maxConcurrent = 1;
+
+        clusters.forEach(cluster => {
+          const cols = [];
+          cluster.forEach(course => {
+            let colIdx = cols.findIndex(col => !col.some(item => isOverlapping(item, course)));
+            if (colIdx === -1) {
+              colIdx = cols.length;
+              cols.push([]);
+            }
+            cols[colIdx].push(course);
+          });
+
+          const totalCols = cols.length;
+          if (totalCols > maxConcurrent) maxConcurrent = totalCols;
+
+          cols.forEach((col, colIndex) => {
+            col.forEach(course => {
+              items.push({
+                course,
+                colIndex,
+                totalCols,
+                isConflict: totalCols > 1
+              });
+            });
+          });
+        });
+
+        return { items, maxConcurrent };
+      }
+
+      /**
+       * Exact Flexbox sizing rule per day based on max concurrent overlapping courses:
+       * 1 -> flex: 1 0 150px
+       * 2 -> flex: 1.5 0 230px
+       * 3 -> flex: 2.1 0 320px
+       * 4+ -> flex: 2.6 0 390px
+       */
+      function getDayFlexSpec(maxConcurrent) {
+        if (maxConcurrent >= 4) return { weight: 2.6, minPx: 390, css: '2.6 0 390px' };
+        if (maxConcurrent === 3) return { weight: 2.1, minPx: 320, css: '2.1 0 320px' };
+        if (maxConcurrent === 2) return { weight: 1.5, minPx: 230, css: '1.5 0 230px' };
+        return { weight: 1, minPx: 150, css: '1 0 150px' };
+      }
+
+      function populateInstructors() {
+        const select = document.getElementById('instructorFilter');
+        const current = state.instructor;
+        const teachers = Array.from(new Set(courses.map(c => c.teacher))).sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+        select.innerHTML = '<option value="ALL">授課導師：全部</option>';
+        teachers.forEach(t => {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = t;
+          select.appendChild(opt);
+        });
+        if (teachers.includes(current)) {
+          select.value = current;
+        } else {
+          state.instructor = 'ALL';
+          select.value = 'ALL';
+        }
+      }
+
+      function updateConflictBanner() {
+        const banner = document.getElementById('conflictBanner');
+        const textEl = document.getElementById('conflictBannerText');
+        const selected = courses.filter(c => c.selected);
+        const pairs = [];
+
+        for (let i = 0; i < selected.length; i++) {
+          for (let j = i + 1; j < selected.length; j++) {
+            if (isOverlapping(selected[i], selected[j])) {
+              pairs.push(`${DAY_INFO[selected[i].day].zh}「${selected[i].title}」與「${selected[j].title}」`);
+            }
+          }
+        }
+
+        if (pairs.length > 0) {
+          textEl.textContent = `您在「我的選課」中同時選擇了重疊時段的課程：${pairs.join('；')}。`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function render() {
+        const visible = getVisibleCourses();
+        const startHour = getStartHour(visible);
+        const totalHours = END_HOUR - startHour;
+        const bodyHeightPx = totalHours * HOUR_PX;
+
+        // Pre-compute layout for all 6 days
+        const dayLayouts = {};
+        const dayFlexSpecs = {};
+        for (let d = 1; d <= 6; d++) {
+          dayLayouts[d] = layoutDayCourses(visible.filter(c => c.day === d));
+          dayFlexSpecs[d] = getDayFlexSpec(dayLayouts[d].maxConcurrent);
+        }
+
+        // Update UI counters & states
+        const selectedCount = courses.filter(c => c.selected).length;
+        document.getElementById('headerBadge').textContent = `共 ${courses.length} 門課程`;
+        document.getElementById('selectedCountSpan').textContent = selectedCount;
+        document.getElementById('totalCountSpan').textContent = courses.length;
+        document.getElementById('timeRangeText').textContent = `時間軸：${String(startHour).padStart(2, '0')}:00 – ${END_HOUR}:00`;
+        document.getElementById('statusSummary').textContent = `目前顯示 ${visible.length} / ${courses.length} 門課程（${state.viewMode === 'selected' ? '我的選課' : '全部課程'}）`;
+
+        const tabSelected = document.getElementById('tabSelectedBtn');
+        const tabAll = document.getElementById('tabAllBtn');
+        if (state.viewMode === 'selected') {
+          tabSelected.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-sm';
+          tabAll.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer text-slate-500 hover:text-slate-900';
+        } else {
+          tabAll.className = 'px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all cursor-pointer bg-white text-slate-900 shadow-sm';
+          tabSelected.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer text-slate-500 hover:text-slate-900';
+        }
+
+        const hlBtn = document.getElementById('highlightFilterBtn');
+        hlBtn.className = state.highlightOnly
+          ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-amber-400 bg-amber-100 text-sm font-semibold text-amber-950 transition-all cursor-pointer shadow-sm'
+          : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 text-sm font-medium text-slate-700 transition-all cursor-pointer';
+
+        const exBtn = document.getElementById('extraFilterBtn');
+        exBtn.className = state.extraOnly
+          ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-400 bg-indigo-100 text-sm font-semibold text-indigo-950 transition-all cursor-pointer shadow-sm'
+          : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-medium text-slate-700 transition-all cursor-pointer';
+
+        updateConflictBanner();
+
+        // 1. Render Header Row (Strict Horizontal Flexbox)
+        const headerRow = document.getElementById('ttHeaderRow');
+        headerRow.innerHTML = '';
+
+        const timeHdr = document.createElement('div');
+        timeHdr.className = 'tt-header-cell';
+        timeHdr.style.flex = '0 0 64px';
+        timeHdr.style.width = '64px';
+        timeHdr.innerHTML = '<div class="text-xs font-semibold text-slate-500 leading-8">時間</div>';
+        headerRow.appendChild(timeHdr);
+
+        for (let d = 1; d <= 6; d++) {
+          const hdrCell = document.createElement('div');
+          hdrCell.className = 'tt-header-cell';
+          hdrCell.style.flex = dayFlexSpecs[d].css;
+          if (d === 3) hdrCell.style.backgroundColor = '#f1f5f9';
+          hdrCell.innerHTML = `
+            <div class="text-sm font-bold text-slate-900">${DAY_INFO[d].zh}</div>
+            <div class="text-[11px] font-medium text-slate-500">${DAY_INFO[d].en}</div>
+          `;
+          headerRow.appendChild(hdrCell);
+        }
+
+        // 2. Render Body Row (Strict Horizontal Flexbox with Explicit Pixel Height)
+        const bodyRow = document.getElementById('ttBodyRow');
+        bodyRow.innerHTML = '';
+        bodyRow.style.height = `${bodyHeightPx}px`;
+
+        // Time Axis Column
+        const timeCol = document.createElement('div');
+        timeCol.className = 'tt-time-col';
+        timeCol.style.height = `${bodyHeightPx}px`;
+
+        for (let i = 0; i <= totalHours; i++) {
+          const lbl = document.createElement('div');
+          lbl.style.position = 'absolute';
+          lbl.style.top = `${i === totalHours ? i * HOUR_PX - 15 : i * HOUR_PX + (i === 0 ? 4 : -7)}px`;
+          lbl.style.right = '8px';
+          lbl.style.fontSize = '11px';
+          lbl.style.fontWeight = '600';
+          lbl.style.color = '#64748b';
+          lbl.textContent = `${String(startHour + i).padStart(2, '0')}:00`;
+          timeCol.appendChild(lbl);
+        }
+        bodyRow.appendChild(timeCol);
+
+        // 6 Weekday Columns
+        for (let d = 1; d <= 6; d++) {
+          const dayCol = document.createElement('div');
+          dayCol.className = 'tt-day-col';
+          dayCol.style.flex = dayFlexSpecs[d].css;
+          dayCol.style.height = `${bodyHeightPx}px`;
+          if (d === 3) dayCol.style.backgroundColor = '#fafbfc';
+
+          // Horizontal Hour & Half-hour Grid Lines
+          for (let i = 0; i < totalHours; i++) {
+            const line = document.createElement('div');
+            line.style.position = 'absolute';
+            line.style.left = '0';
+            line.style.right = '0';
+            line.style.top = `${i * HOUR_PX}px`;
+            line.style.borderTop = '1px solid #e2e8f0';
+            line.style.pointerEvents = 'none';
+            dayCol.appendChild(line);
+
+            const halfLine = document.createElement('div');
+            halfLine.style.position = 'absolute';
+            halfLine.style.left = '0';
+            halfLine.style.right = '0';
+            halfLine.style.top = `${i * HOUR_PX + HOUR_PX / 2}px`;
+            halfLine.style.borderTop = '1px dashed #f1f5f9';
+            halfLine.style.pointerEvents = 'none';
+            dayCol.appendChild(halfLine);
+          }
+
+          // Render Course Cards
+          dayLayouts[d].items.forEach(({ course, colIndex, totalCols, isConflict }) => {
+            const startMin = timeToMinutes(course.start);
+            const endMin = timeToMinutes(course.end);
+            const topPx = ((startMin - startHour * 60) / 60) * HOUR_PX;
+            const heightPx = Math.max(((endMin - startMin) / 60) * HOUR_PX, 74);
+            const widthPct = 100 / totalCols;
+            const leftPct = colIndex * widthPct;
+            const tk = getStyleTokens(course);
+            const isExtraUnselected = (course.isExtraUndergrad || course.category === 'extra') && !course.selected;
+            const codeVenue = [course.code, course.venue].filter(Boolean).join(' · ');
+
+            const slot = document.createElement('div');
+            slot.className = 'tt-course-slot';
+            slot.style.top = `${topPx}px`;
+            slot.style.height = `${heightPx}px`;
+            slot.style.left = `${leftPct}%`;
+            slot.style.width = `${widthPct}%`;
+
+            const card = document.createElement('div');
+            card.className = 'tt-course-card cursor-pointer';
+            card.style.backgroundColor = tk.bg;
+            card.style.border = `1px ${isExtraUnselected ? 'dashed' : 'solid'} ${tk.border}`;
+            card.style.opacity = course.selected ? '1' : (isExtraUnselected ? '0.82' : '0.52');
+            if (course.note) card.title = `${course.title}｜${course.note}`;
+
+            card.innerHTML = `
+              <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:${tk.accent};"></div>
+              <div class="pl-2.5 pr-2 pt-1.5 pb-1 flex flex-col gap-1 min-h-0">
+                <div class="flex items-start justify-between gap-1">
+                  <span style="color:${tk.timeColor};" class="text-[11px] font-bold tracking-tight leading-tight">
+                    ${escapeHtml(course.start)}–${escapeHtml(course.end)}
+                  </span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      class="edit-btn no-print w-5 h-5 rounded-md bg-white/90 hover:bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center text-[11px] transition-colors cursor-pointer"
+                      title="編輯或刪除課程"
+                    >✎</button>
+                    <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${course.selected ? 'bg-slate-900 text-white' : 'bg-white border border-slate-300 text-slate-400'}">${course.selected ? '✓' : '+'}</span>
+                  </div>
+                </div>
+
+                ${(isConflict || course.highlighted || course.replacedBadge || course.isExtraUndergrad || course.category === 'extra') ? `
+                  <div class="flex flex-wrap gap-1">
+                    ${isConflict ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold leading-none">⚠ 撞時間</span>` : ''}
+                    ${(course.isExtraUndergrad || course.category === 'extra') ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold leading-none">本科</span>` : ''}
+                    ${course.highlighted ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-bold leading-none">★ 重點</span>` : ''}
+                    ${course.replacedBadge ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-rose-100 border border-rose-200 text-rose-800 text-[10px] font-bold leading-none">${escapeHtml(course.replacedBadge)}</span>` : ''}
+                  </div>
+                ` : ''}
+
+                <div class="text-[12px] font-bold text-slate-900 leading-snug line-clamp-2">
+                  ${formatTitleHtml(course)}
+                </div>
+
+                ${codeVenue ? `
+                  <div>
+                    <span class="inline-block px-1.5 py-0.5 rounded bg-white/90 border border-slate-200 text-[10px] font-bold text-slate-700 leading-tight">
+                      ${escapeHtml(codeVenue)}
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="pl-2.5 pr-2 py-1 border-t border-black/5 bg-white/40 flex items-center justify-between gap-1 shrink-0">
+                <span class="text-[11px] font-semibold text-slate-700 truncate">
+                  ${formatTeacherHtml(course)}
+                </span>
+              </div>
+            `;
+
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('.edit-btn')) {
+                e.stopPropagation();
+                openEditModal(course.id);
+                return;
+              }
+              course.selected = !course.selected;
+              saveCourses(courses);
+              render();
+            });
+
+            slot.appendChild(card);
+            dayCol.appendChild(slot);
+          });
+
+          bodyRow.appendChild(dayCol);
+        }
+      }
+
+      // Edit / Add Modal Logic
+      const editModal = document.getElementById('editModal');
+      const fTitle = document.getElementById('fTitle');
+      const fCode = document.getElementById('fCode');
+      const fRoom = document.getElementById('fRoom');
+      const fTeacher = document.getElementById('fTeacher');
+      const fCategory = document.getElementById('fCategory');
+      const fDay = document.getElementById('fDay');
+      const fStart = document.getElementById('fStart');
+      const fEnd = document.getElementById('fEnd');
+      const fHighlighted = document.getElementById('fHighlighted');
+      const formError = document.getElementById('formError');
+      const deleteCourseBtn = document.getElementById('deleteCourseBtn');
+
+      function openEditModal(courseId) {
+        formError.classList.add('hidden');
+        if (courseId) {
+          const c = courses.find(x => x.id === courseId);
+          if (!c) return;
+          state.editingId = courseId;
+          document.getElementById('modalTitle').textContent = '編輯課程';
+          document.getElementById('modalSubtitle').textContent = `${c.code ? c.code + ' · ' : ''}${c.title}`;
+          fTitle.value = c.title;
+          fCode.value = c.code || '';
+          fRoom.value = c.venue || '';
+          fTeacher.value = c.teacher;
+          fCategory.value = c.category || 'daytime';
+          fDay.value = String(c.day);
+          fStart.value = c.start;
+          fEnd.value = c.end;
+          fHighlighted.checked = Boolean(c.highlighted);
+          deleteCourseBtn.classList.remove('hidden');
+        } else {
+          state.editingId = null;
+          document.getElementById('modalTitle').textContent = '新增課程';
+          document.getElementById('modalSubtitle').textContent = '填寫課程資訊以加入時間表';
+          fTitle.value = '';
+          fCode.value = '';
+          fRoom.value = '';
+          fTeacher.value = '';
+          fCategory.value = 'daytime';
+          fDay.value = '1';
+          fStart.value = '10:30';
+          fEnd.value = '13:15';
+          fHighlighted.checked = false;
+          deleteCourseBtn.classList.add('hidden');
+        }
+        editModal.classList.remove('hidden');
+        editModal.classList.add('flex');
+      }
+
+      function closeEditModal() {
+        editModal.classList.add('hidden');
+        editModal.classList.remove('flex');
+        state.editingId = null;
+      }
+
+      // Standalone Flexbox Printable HTML Export (Zero literal closing script tags)
+      function buildStandalonePrintableHtml() {
+        const visible = getVisibleCourses();
+        const startHour = getStartHour(visible);
+        const totalHours = END_HOUR - startHour;
+        const hourH = totalHours >= 13 ? 52 : 56;
+        const totalH = totalHours * hourH;
+        const modeLabel = state.viewMode === 'selected' ? '我的選課' : '全部課程';
+
+        const dayLayouts = {};
+        const daySpecs = {};
+        for (let d = 1; d <= 6; d++) {
+          dayLayouts[d] = layoutDayCourses(visible.filter(c => c.day === d));
+          daySpecs[d] = getDayFlexSpec(dayLayouts[d].maxConcurrent);
+        }
+
+        let headerCells = '<div style="flex:0 0 54px;width:54px;padding:7px 4px;text-align:center;font-size:11px;font-weight:700;color:#64748b;background:#f8fafc;border-right:1px solid #cbd5e1;">時間</div>';
+        for (let d = 1; d <= 6; d++) {
+          headerCells += `<div style="flex:${daySpecs[d].weight} 1 0;padding:7px 4px;text-align:center;font-size:12px;font-weight:700;color:#0f172a;background:${d === 3 ? '#f1f5f9' : '#f8fafc'};border-right:${d < 6 ? '1px solid #e2e8f0' : 'none'};">${DAY_INFO[d].zh}</div>`;
+        }
+
+        let timeLabels = '';
+        for (let i = 0; i <= totalHours; i++) {
+          timeLabels += `<div style="position:absolute;right:6px;top:${i === totalHours ? i * hourH - 13 : i * hourH + (i === 0 ? 3 : -6)}px;font-size:10px;font-weight:600;color:#64748b;">${String(startHour + i).padStart(2, '0')}:00</div>`;
+        }
+
+        let bodyCols = `<div style="flex:0 0 54px;width:54px;height:${totalH}px;position:relative;background:#f8fafc;border-right:1px solid #cbd5e1;">${timeLabels}</div>`;
+        for (let d = 1; d <= 6; d++) {
+          let lines = '';
+          for (let i = 0; i < totalHours; i++) {
+            lines += `<div style="position:absolute;left:0;right:0;top:${i * hourH}px;border-top:1px solid #e2e8f0;"></div>`;
+          }
+          let cards = '';
+          dayLayouts[d].items.forEach(({ course, colIndex, totalCols, isConflict }) => {
+            const top = ((timeToMinutes(course.start) - startHour * 60) / 60) * hourH + 2;
+            const h = Math.max(((timeToMinutes(course.end) - timeToMinutes(course.start)) / 60) * hourH - 4, 54);
+            const w = 100 / totalCols;
+            const l = colIndex * w;
+            const tk = getStyleTokens(course);
+            const cv = [course.code, course.venue].filter(Boolean).join(' · ');
+
+            cards += `
+              <div style="position:absolute;top:${top}px;height:${h}px;left:calc(${l}% + 2px);width:calc(${w}% - 4px);background:${tk.bg};border:1px solid ${tk.border};border-left:3.5px solid ${tk.accent};border-radius:7px;padding:3px 5px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                  <div style="font-size:9.5px;font-weight:700;color:${tk.timeColor};">${escapeHtml(course.start)}–${escapeHtml(course.end)} ${isConflict ? '<span style="background:#fee2e2;color:#b91c1c;padding:0 3px;border-radius:3px;font-size:8.5px;">⚠</span>' : ''}</div>
+                  <div style="font-size:10.5px;font-weight:700;color:#0f172a;line-height:1.2;margin-top:1px;">${escapeHtml(course.title)}</div>
+                  ${cv ? `<div style="font-size:8.5px;color:#334155;margin-top:1px;">${escapeHtml(cv)}</div>` : ''}
+                </div>
+                <div style="font-size:9.5px;font-weight:600;color:#334155;border-top:1px solid rgba(0,0,0,0.06);padding-top:1px;">${escapeHtml(course.teacher)}</div>
+              </div>
+            `;
+          });
+          bodyCols += `<div style="flex:${daySpecs[d].weight} 1 0;height:${totalH}px;position:relative;background:${d === 3 ? '#fafbfc' : '#ffffff'};border-right:${d < 6 ? '1px solid #e2e8f0' : 'none'};">${lines}${cards}</div>`;
+        }
+
+        return [
+          '<!DOCTYPE html>',
+          '<html lang="zh-Hant">',
+          '<head>',
+          '<meta charset="UTF-8" />',
+          '<title>香港中文大學哲學系 2026–27 下學期課程時間表（可列印版）</title>',
+          '<style>',
+          '@page { size: landscape; margin: 8mm; }',
+          'body { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; margin: 0; padding: 14px; color: #0f172a; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }',
+          '.bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #cbd5e1; }',
+          '.btn { background: #0f172a; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }',
+          '.frame { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; }',
+          '.row { display: flex; flex-direction: row; flex-wrap: nowrap; width: 100%; }',
+          '@media print { .no-print { display: none !important; } body { padding: 0; } }',
+          '</style>',
+          '</head>',
+          '<body>',
+          `<div class="bar"><div><div style="font-size:17px;font-weight:700;">香港中文大學哲學系 2026–27 下學期課程時間表（${modeLabel}）</div><div style="font-size:11px;color:#64748b;">星期一至六 ${String(startHour).padStart(2, '0')}:00–${END_HOUR}:00 • 共 ${visible.length} 門課程</div></div><button class="btn no-print" onclick="window.print()">列印 / 儲存 PDF</button></div>`,
+          `<div class="frame"><div class="row" style="border-bottom:1px solid #cbd5e1;">${headerCells}</div><div class="row" style="height:${totalH}px;">${bodyCols}</div></div>`,
+          '</body>',
+          '</html>'
+        ].join('');
+      }
+
+      function downloadPrintableHtml() {
+        try {
+          const html = buildStandalonePrintableHtml();
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'philosophy_timetable_printable.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1200);
+          showToast('已下載獨立可列印 HTML 檔！', 'success');
+        } catch (err) {
+          showToast('下載 HTML 檔失敗，請改用 PNG 匯出。', 'error');
+        }
+      }
+
+      // 2x DPI HTML5 Canvas PNG Exporter
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function wrapText(ctx, text, maxWidth, maxLines) {
+        const lines = [];
+        let current = '';
+        for (const ch of String(text || '')) {
+          const test = current + ch;
+          if (ctx.measureText(test).width > maxWidth && current.length > 0) {
+            lines.push(current);
+            current = ch;
+            if (lines.length === maxLines - 1) break;
+          } else {
+            current = test;
+          }
+        }
+        if (current) {
+          if (lines.length === maxLines - 1 && text.length > lines.join('').length + current.length) {
+            while (ctx.measureText(current + '…').width > maxWidth && current.length > 1) {
+              current = current.slice(0, -1);
+            }
+            lines.push(current + '…');
+          } else {
+            lines.push(current);
+          }
+        }
+        return lines;
+      }
+
+      function dataURLToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+        const binary = atob(parts[1]);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Blob([bytes], { type: mime });
+      }
+
+      function getCanvasBlob(canvas, dataUrl) {
+        return new Promise((resolve, reject) => {
+          try {
+            if (canvas && typeof canvas.toBlob === 'function') {
+              canvas.toBlob(blob => resolve(blob || dataURLToBlob(dataUrl)), 'image/png');
+            } else {
+              resolve(dataURLToBlob(dataUrl));
+            }
+          } catch (e) {
+            try { resolve(dataURLToBlob(dataUrl)); } catch (err) { reject(err); }
+          }
+        });
+      }
+
+      function exportTimetablePng() {
+        try {
+          const visible = getVisibleCourses();
+          const startHour = getStartHour(visible);
+          const totalHours = END_HOUR - startHour;
+          const hourH = totalHours >= 13 ? 66 : 70;
+          const modeLabel = state.viewMode === 'selected' ? '我的選課' : '全部課程';
+          const todayStr = new Date().toLocaleDateString('zh-Hant-HK', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+          const W = 1600;
+          const headerH = 44;
+          const gy = 102;
+          const gridBodyH = totalHours * hourH;
+          const H = gy + headerH + gridBodyH + 30;
+          const DPR = Math.min(window.devicePixelRatio || 2, 2);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W * DPR;
+          canvas.height = H * DPR;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas 2D context unavailable');
+          ctx.scale(DPR, DPR);
+
+          const fontStack = '"Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif';
+
+          // Background
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 0, W, H);
+
+          // Title & Subtitle
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `700 24px ${fontStack}`;
+          ctx.fillText(`香港中文大學哲學系 2026–27 下學期課程時間表（${modeLabel}）`, 32, 40);
+
+          ctx.fillStyle = '#64748b';
+          ctx.font = `500 12.5px ${fontStack}`;
+          ctx.fillText(`CUHK Department of Philosophy • 共 ${visible.length} 門課程 • 時間軸 ${String(startHour).padStart(2, '0')}:00–${END_HOUR}:00 • 匯出日期：${todayStr}`, 32, 62);
+
+          // Legend
+          const legend = [
+            { color: '#4f46e5', label: '日間課程' },
+            { color: '#7c3aed', label: '晚間／週六研討課' },
+            { color: '#0d9488', label: '孟繁麟 Franz 老師課程' },
+            { color: '#64748b', label: '額外本科選修' },
+            { color: '#f59e0b', label: '★ 重點標記' },
+            { color: '#e11d48', label: '⚠ 撞時間 / 課程異動' }
+          ];
+          let lx = 32;
+          ctx.font = `600 11.5px ${fontStack}`;
+          legend.forEach(item => {
+            ctx.fillStyle = item.color;
+            ctx.beginPath();
+            ctx.arc(lx + 5, 80, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#334155';
+            ctx.fillText(item.label, lx + 14, 84);
+            lx += ctx.measureText(item.label).width + 32;
+          });
+
+          // Day Layouts & Column Widths
+          const dayLayouts = {};
+          const weights = [];
+          for (let d = 1; d <= 6; d++) {
+            dayLayouts[d] = layoutDayCourses(visible.filter(c => c.day === d));
+            weights.push(getDayFlexSpec(dayLayouts[d].maxConcurrent).weight);
+          }
+
+          const gx = 32;
+          const gw = W - 64;
+          const gh = headerH + gridBodyH;
+          const timeW = 64;
+          const totalW = weights.reduce((a, b) => a + b, 0);
+          const colWidths = weights.map(w => (w / totalW) * (gw - timeW));
+          const colX = [gx + timeW];
+          for (let i = 1; i < 6; i++) colX.push(colX[i - 1] + colWidths[i - 1]);
+
+          // Outer Frame
+          drawRoundedRect(ctx, gx, gy, gw, gh, 14);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.save();
+          drawRoundedRect(ctx, gx, gy, gw, gh, 14);
+          ctx.clip();
+
+          // Header & Backgrounds
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(gx, gy, gw, headerH);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.fillRect(colX[2], gy, colWidths[2], headerH);
+          ctx.fillStyle = '#fafbfc';
+          ctx.fillRect(colX[2], gy + headerH, colWidths[2], gridBodyH);
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(gx, gy + headerH, timeW, gridBodyH);
+
+          // Day Headers
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#64748b';
+          ctx.font = `600 12px ${fontStack}`;
+          ctx.fillText('時間', gx + timeW / 2, gy + 26);
+
+          for (let d = 1; d <= 6; d++) {
+            const cx = colX[d - 1] + colWidths[d - 1] / 2;
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `700 13.5px ${fontStack}`;
+            ctx.fillText(DAY_INFO[d].zh, cx, gy + 20);
+            ctx.fillStyle = '#64748b';
+            ctx.font = `500 10px ${fontStack}`;
+            ctx.fillText(DAY_INFO[d].en, cx, gy + 35);
+          }
+
+          // Horizontal Lines & Time Labels
+          ctx.textAlign = 'right';
+          for (let h = 0; h <= totalHours; h++) {
+            const y = gy + headerH + h * hourH;
+            ctx.strokeStyle = h === 0 ? '#cbd5e1' : '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(gx, y);
+            ctx.lineTo(gx + gw, y);
+            ctx.stroke();
+
+            if (h < totalHours) {
+              ctx.fillStyle = '#64748b';
+              ctx.font = `600 11px ${fontStack}`;
+              ctx.fillText(`${String(startHour + h).padStart(2, '0')}:00`, gx + timeW - 10, y + (h === 0 ? 14 : 4));
+            }
+          }
+
+          // Vertical Dividers
+          ctx.strokeStyle = '#e2e8f0';
+          for (let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            ctx.moveTo(colX[i], gy);
+            ctx.lineTo(colX[i], gy + gh);
+            ctx.stroke();
+          }
+
+          // Course Cards
+          ctx.textAlign = 'left';
+          for (let d = 1; d <= 6; d++) {
+            const dx = colX[d - 1];
+            const dw = colWidths[d - 1];
+
+            dayLayouts[d].items.forEach(({ course, colIndex, totalCols, isConflict }) => {
+              const startMin = timeToMinutes(course.start);
+              const endMin = timeToMinutes(course.end);
+              const cy = gy + headerH + ((startMin - startHour * 60) / 60) * hourH + 2;
+              const ch = Math.max(((endMin - startMin) / 60) * hourH - 4, 66);
+              const slotW = dw / totalCols;
+              const cx = dx + colIndex * slotW + 3;
+              const cw = slotW - 6;
+              const tk = getStyleTokens(course);
+
+              ctx.save();
+              ctx.globalAlpha = course.selected ? 1 : 0.78;
+
+              drawRoundedRect(ctx, cx, cy, cw, ch, 8);
+              ctx.fillStyle = tk.bg;
+              ctx.fill();
+              ctx.strokeStyle = tk.border;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              // Left Accent Stripe
+              ctx.save();
+              drawRoundedRect(ctx, cx, cy, cw, ch, 8);
+              ctx.clip();
+              ctx.fillStyle = tk.accent;
+              ctx.fillRect(cx, cy, 4, ch);
+              ctx.restore();
+
+              const padX = totalCols >= 3 ? 8 : 10;
+              let curY = cy + 15;
+
+              ctx.fillStyle = tk.timeColor;
+              ctx.font = `700 ${totalCols >= 3 ? 10 : 11}px ${fontStack}`;
+              ctx.fillText(`${course.start}–${course.end}`, cx + padX, curY);
+              curY += 6;
+
+              // Badges
+              const badges = [];
+              if (isConflict) badges.push({ text: '⚠ 撞時間', bg: '#fee2e2', fg: '#b91c1c' });
+              if (course.isExtraUndergrad || course.category === 'extra') badges.push({ text: '本科', bg: '#e2e8f0', fg: '#334155' });
+              if (course.highlighted) badges.push({ text: '★ 重點', bg: '#fef3c7', fg: '#92400e' });
+              if (course.replacedBadge) badges.push({ text: course.replacedBadge, bg: '#ffe4e6', fg: '#9f1239' });
+
+              if (badges.length > 0) {
+                let bx = cx + padX;
+                ctx.font = `700 9px ${fontStack}`;
+                badges.forEach(b => {
+                  const bw = ctx.measureText(b.text).width + 8;
+                  if (bx + bw <= cx + cw - 4) {
+                    drawRoundedRect(ctx, bx, curY, bw, 15, 4);
+                    ctx.fillStyle = b.bg;
+                    ctx.fill();
+                    ctx.fillStyle = b.fg;
+                    ctx.fillText(b.text, bx + 4, curY + 10.5);
+                    bx += bw + 4;
+                  }
+                });
+                curY += 19;
+              } else {
+                curY += 3;
+              }
+
+              // Title
+              const titleSize = totalCols >= 3 ? 11 : 12.5;
+              ctx.font = `700 ${titleSize}px ${fontStack}`;
+              const maxTextW = cw - padX - 8;
+              const lines = wrapText(ctx, course.title, maxTextW, ch < 120 ? 2 : 3);
+              lines.forEach(line => {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(line, cx + padX, curY + 4);
+                curY += titleSize + 3.5;
+              });
+
+              // Code & Venue Pill
+              const cv = [course.code, course.venue].filter(Boolean).join(' · ');
+              if (cv && curY + 17 < cy + ch - 18) {
+                ctx.font = `700 9.5px ${fontStack}`;
+                const pillText = wrapText(ctx, cv, maxTextW - 8, 1)[0] || cv;
+                const pillW = Math.min(ctx.measureText(pillText).width + 10, maxTextW);
+                drawRoundedRect(ctx, cx + padX, curY + 1, pillW, 15, 4);
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.fill();
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 0.75;
+                ctx.stroke();
+                ctx.fillStyle = '#334155';
+                ctx.fillText(pillText, cx + padX + 5, curY + 11.5);
+              }
+
+              // Teacher Footer
+              const footY = cy + ch - 7;
+              ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+              ctx.beginPath();
+              ctx.moveTo(cx + padX, footY - 13);
+              ctx.lineTo(cx + cw - 8, footY - 13);
+              ctx.stroke();
+
+              ctx.font = `600 10.5px ${fontStack}`;
+              ctx.fillStyle = '#334155';
+              ctx.fillText(course.teacher, cx + padX, footY);
+
+              ctx.restore();
+            });
+          }
+
+          ctx.restore();
+
+          lastPngCanvas = canvas;
+          lastPngDataUrl = canvas.toDataURL('image/png');
+          document.getElementById('pngPreviewImg').src = lastPngDataUrl;
+          const pngModal = document.getElementById('pngModal');
+          pngModal.classList.remove('hidden');
+          pngModal.classList.add('flex');
+        } catch (err) {
+          showToast(`匯出 PNG 失敗：${err && err.message ? err.message : '未知錯誤'}`, 'error');
+        }
+      }
+
+      // Bind Events
+      function bindEvents() {
+        document.getElementById('tabSelectedBtn').addEventListener('click', () => {
+          state.viewMode = 'selected';
+          render();
+        });
+
+        document.getElementById('tabAllBtn').addEventListener('click', () => {
+          state.viewMode = 'all';
+          render();
+        });
+
+        document.getElementById('selectAllBtn').addEventListener('click', () => {
+          courses.forEach(c => { c.selected = true; });
+          saveCourses(courses);
+          render();
+          showToast('已全選全部課程。', 'success');
+        });
+
+        document.getElementById('clearSelectionBtn').addEventListener('click', () => {
+          courses.forEach(c => { c.selected = false; });
+          saveCourses(courses);
+          render();
+          showToast('已清除選課。', 'info');
+        });
+
+        document.getElementById('addCourseBtn').addEventListener('click', () => openEditModal(null));
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.search = e.target.value;
+          render();
+        });
+
+        document.getElementById('highlightFilterBtn').addEventListener('click', () => {
+          state.highlightOnly = !state.highlightOnly;
+          render();
+        });
+
+        document.getElementById('extraFilterBtn').addEventListener('click', () => {
+          state.extraOnly = !state.extraOnly;
+          if (state.extraOnly && state.viewMode === 'selected') {
+            state.viewMode = 'all';
+          }
+          render();
+        });
+
+        document.getElementById('instructorFilter').addEventListener('change', (e) => {
+          state.instructor = e.target.value;
+          render();
+        });
+
+        document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+          courses = cloneDefaults();
+          state.viewMode = 'selected';
+          state.highlightOnly = false;
+          state.extraOnly = false;
+          state.instructor = 'ALL';
+          state.search = '';
+          document.getElementById('searchInput').value = '';
+          saveCourses(courses);
+          populateInstructors();
+          render();
+          showToast('已恢復預設 24 門課程並重設回「我的選課 (14)」。', 'success');
+        });
+
+        // Edit Modal
+        document.getElementById('closeEditModalBtn').addEventListener('click', closeEditModal);
+        document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+        editModal.addEventListener('click', (e) => {
+          if (e.target === editModal) closeEditModal();
+        });
+
+        deleteCourseBtn.addEventListener('click', () => {
+          if (!state.editingId) return;
+          courses = courses.filter(c => c.id !== state.editingId);
+          saveCourses(courses);
+          populateInstructors();
+          closeEditModal();
+          render();
+          showToast('已刪除該門課程。', 'info');
+        });
+
+        document.getElementById('editCourseForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const startVal = fStart.value;
+          const endVal = fEnd.value;
+          if (!startVal || !endVal || timeToMinutes(endVal) <= timeToMinutes(startVal)) {
+            formError.textContent = '結束時間必須晚於開始時間。';
+            formError.classList.remove('hidden');
+            return;
+          }
+          if (timeToMinutes(startVal) < 9 * 60 || timeToMinutes(endVal) > END_HOUR * 60) {
+            formError.textContent = '請輸入 09:00 至 22:00 之間的時間。';
+            formError.classList.remove('hidden');
+            return;
+          }
+
+          if (state.editingId) {
+            const c = courses.find(x => x.id === state.editingId);
+            if (c) {
+              c.title = fTitle.value.trim() || c.title;
+              c.code = fCode.value.trim();
+              c.venue = fRoom.value.trim();
+              c.teacher = fTeacher.value.trim() || c.teacher;
+              c.category = fCategory.value;
+              c.isExtraUndergrad = fCategory.value === 'extra';
+              c.day = Number(fDay.value);
+              c.start = startVal;
+              c.end = endVal;
+              c.highlighted = fHighlighted.checked;
+            }
+          } else {
+            courses.push({
+              id: 'c_' + Date.now(),
+              title: fTitle.value.trim(),
+              code: fCode.value.trim(),
+              venue: fRoom.value.trim(),
+              teacher: fTeacher.value.trim(),
+              category: fCategory.value,
+              isExtraUndergrad: fCategory.value === 'extra',
+              day: Number(fDay.value),
+              start: startVal,
+              end: endVal,
+              highlighted: fHighlighted.checked,
+              selected: true
+            });
+          }
+
+          saveCourses(courses);
+          populateInstructors();
+          closeEditModal();
+          render();
+          showToast('已儲存課程變更。', 'success');
+        });
+
+        // Print & Export Modals
+        const printModal = document.getElementById('printModal');
+        const pngModal = document.getElementById('pngModal');
+
+        document.getElementById('exportPngBtn').addEventListener('click', exportTimetablePng);
+        document.getElementById('printBtn').addEventListener('click', () => {
+          printModal.classList.remove('hidden');
+          printModal.classList.add('flex');
+        });
+
+        document.getElementById('closePrintModalBtn').addEventListener('click', () => {
+          printModal.classList.add('hidden');
+          printModal.classList.remove('flex');
+        });
+        printModal.addEventListener('click', (e) => {
+          if (e.target === printModal) {
+            printModal.classList.add('hidden');
+            printModal.classList.remove('flex');
+          }
+        });
+
+        document.getElementById('triggerSystemPrintBtn').addEventListener('click', () => {
+          printModal.classList.add('hidden');
+          printModal.classList.remove('flex');
+          try {
+            window.print();
+          } catch (e) {
+            showToast('預覽環境不支援直接列印，請下載獨立可列印 HTML 檔或匯出 PNG。', 'error');
+          }
+        });
+
+        document.getElementById('downloadPrintableHtmlBtn').addEventListener('click', () => {
+          printModal.classList.add('hidden');
+          printModal.classList.remove('flex');
+          downloadPrintableHtml();
+        });
+
+        document.getElementById('printModalToPngBtn').addEventListener('click', () => {
+          printModal.classList.add('hidden');
+          printModal.classList.remove('flex');
+          exportTimetablePng();
+        });
+
+        document.getElementById('closePngModalBtn').addEventListener('click', () => {
+          pngModal.classList.add('hidden');
+          pngModal.classList.remove('flex');
+        });
+        pngModal.addEventListener('click', (e) => {
+          if (e.target === pngModal) {
+            pngModal.classList.add('hidden');
+            pngModal.classList.remove('flex');
+          }
+        });
+
+        document.getElementById('pngDownloadBtn').addEventListener('click', () => {
+          if (!lastPngDataUrl) return;
+          getCanvasBlob(lastPngCanvas, lastPngDataUrl)
+            .then(blob => {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'philosophy_timetable.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(() => URL.revokeObjectURL(url), 1500);
+              showToast('已觸發 PNG 下載！若預覽環境受限，請長按或右鍵另存圖片。', 'success');
+            })
+            .catch(() => showToast('自動下載受限，請直接長按或右鍵另存下方圖片。', 'error'));
+        });
+
+        document.getElementById('pngCopyBtn').addEventListener('click', () => {
+          if (!lastPngDataUrl) return;
+          if (!navigator.clipboard || typeof window.ClipboardItem === 'undefined') {
+            showToast('此瀏覽器不支援直接複製圖片，請長按或右鍵另存圖片。', 'error');
+            return;
+          }
+          getCanvasBlob(lastPngCanvas, lastPngDataUrl)
+            .then(blob => navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]))
+            .then(() => showToast('已複製課表圖片到剪貼簿！', 'success'))
+            .catch(() => showToast('預覽環境不允許寫入剪貼簿，請長按或右鍵另存圖片。', 'error'));
+        });
+
+        document.getElementById('pngNewTabBtn').addEventListener('click', () => {
+          if (!lastPngDataUrl) return;
+          try {
+            const win = window.open('', '_blank');
+            if (win && win.document) {
+              win.document.write(
+                '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>哲學系課程時間表 PNG</title>' +
+                '<style>body{margin:0;padding:16px;background:#0f172a;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;}img{max-width:100%;height:auto;border-radius:12px;background:#fff;}</style>' +
+                '</head><body><img src="' + lastPngDataUrl + '" alt="哲學系課程時間表" /></body></html>'
+              );
+              win.document.close();
+            } else {
+              showToast('新分頁被封鎖，請直接長按或右鍵另存圖片。', 'error');
+            }
+          } catch (e) {
+            showToast('無法開啟新分頁，請直接長按或右鍵另存圖片。', 'error');
+          }
+        });
+      }
+
+      function init() {
+        bindEvents();
+        populateInstructors();
+        render();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
